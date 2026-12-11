@@ -24,7 +24,7 @@ pipeline {
             steps {
                 dir('web-application') {
                     sh 'docker build -t web-application:${BUILD_NUMBER} -t web-application:latest .'
-                    docker image inspect web-application:latest >/dev/null
+                   
                 }
                 
             }
