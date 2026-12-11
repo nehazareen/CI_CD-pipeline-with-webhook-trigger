@@ -1,0 +1,42 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Clone repository') {
+            steps {
+                dir('web-application') {
+                    git branch: 'main', url: 'https://github.com/web-application/web-application.git'
+                }
+            }
+        }
+
+        stage('Docker validation') {
+            steps {
+                dir('web-application') {
+                    sh 'docker --version'
+                    sh 'test -s Dockerfile'
+                    sh 'test -s index.html'
+                }
+            }
+        }
+
+        stage('Build Docker image') {
+            steps {
+                dir('web-application') {
+                    sh 'docker build -t web-application:${BUILD_NUMBER} -t web-application:latest .'
+                    docker image inspect web-application:latest >/dev/null
+                }
+                
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'CI pipeline completed successfully.'
+        }
+        failure {
+            echo 'CI pipeline failed.'
+        }
+    }
+}
