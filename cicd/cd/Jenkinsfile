@@ -4,6 +4,7 @@ pipeline {
     environment {
         IMAGE_NAME = 'web-application:latest'
         CONTAINER_NAME = 'web-application'
+        HOST_PORT = '8082'
     }
 
     stages {
@@ -33,7 +34,7 @@ pipeline {
 
         stage('Start latest container') {
             steps {
-                sh 'docker run -d --name "$CONTAINER_NAME" -p 8080:80 "$IMAGE_NAME"'
+                sh 'docker run -d --name "$CONTAINER_NAME" -p 8082:80 "$IMAGE_NAME"'
             }
         }
     }
