@@ -33,6 +33,12 @@ pipeline {
                 
             }
         }
+
+        stage('triger cd pipeline') {
+            steps {
+                build job: 'cd', wait: true, propagate: true
+            }
+        }
     }
 
     post {
